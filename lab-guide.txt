@@ -1,0 +1,80 @@
+LAB GUIDE: Week 4 — Hash Analysis and Compound Files
+=====================================================
+
+PREREQUISITES
+-------------
+- EnCase Forensic installed and licensed
+- Forensic image of Wendy Martin's disk loaded as evidence
+- Police hash set (.hash file) available for import
+
+STEP-BY-STEP INSTRUCTIONS
+--------------------------
+
+PART 1: IMPORT THE HASH SET
+----------------------------
+Step 1: Open EnCase and navigate to Tools > Hash Library.
+Step 2: Click 'Import' and select the police hash set file.
+Step 3: Confirm the import — the hash library will populate with known file
+        hashes ready for comparison against evidence.
+Step 4: Note: importing hash values is faster and safer than creating hashes
+        from source files, as the original contraband files do not need to be
+        present on the examiner's machine.
+
+PART 2: PROCESS THE EVIDENCE WITH HASH ANALYSIS ENABLED
+---------------------------------------------------------
+Step 5: Add the evidence image to your case (File > Add Evidence).
+Step 6: Right-click the evidence item and select 'Process'.
+Step 7: In the Processor Options dialog, enable the following:
+        [x] File Signature Analysis
+        [x] Hash Analysis
+        [x] Expand Compound Files
+        [x] Thumbnail Creation
+        [x] Index Text and Metadata
+Step 8: Click Start and wait for processing to complete.
+
+PART 3: RUN THE HASH SEARCH FILTER
+------------------------------------
+Step 9: In the Filters panel, locate 'Find Police hash' (or your imported set).
+Step 10: Apply the filter — the results pane will show only files matching the
+         hash library.
+Step 11: Record the filenames, paths, and extensions of all matching files.
+Step 12: Note the Signature column — any file marked 'Alias' has a mismatch
+         between its extension and its true file type.
+
+PART 4: VIEW IN GALLERY
+------------------------
+Step 13: Select all hash-matched files.
+Step 14: Switch to Gallery View (View > Gallery) to render thumbnails.
+Step 15: Confirm the files display as images despite their .dll/.lic/.sys
+         extensions — visual confirmation of disguised content.
+Step 16: Screenshot the Gallery View for your evidence record.
+
+PART 5: COMPOUND FILE EXPANSION
+---------------------------------
+Step 17: In the Tree pane, expand the evidence to look for compound containers.
+Step 18: EnCase will have automatically expanded archives during processing.
+Step 19: Navigate inside any expanded containers to examine their contents.
+Step 20: Record the paths and names of any files found inside compound files.
+Step 21: Apply hash analysis to these extracted files to check for additional
+         matches against the hash library.
+
+PART 6: VERIFY HASH INTEGRITY
+-------------------------------
+Step 22: Right-click any evidence file and select 'Hash'.
+Step 23: Record the MD5 and SHA-1 values.
+Step 24: Document that no changes have been made to the evidence (the hash
+         matches the acquisition hash recorded at time of imaging).
+
+PART 7: DOCUMENT YOUR FINDINGS
+--------------------------------
+Step 25: Add bookmarks to all hash-matched and Alias-signature files.
+Step 26: Add examiner comments explaining the significance of each finding.
+Step 27: Generate an EnCase report including all bookmarked items.
+
+EXPECTED OUTCOMES
+-----------------
+- Five files match the police hash set despite having disguised extensions.
+- Gallery View confirms all five are image files.
+- Signature analysis shows 'Alias' status for all disguised files.
+- Compound file expansion reveals additional content inside archive files.
+- Hash integrity of the evidence image is confirmed (acquisition hash matches).
